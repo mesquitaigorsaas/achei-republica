@@ -1,18 +1,17 @@
 -- =====================================================================
--- Achei República — coordenadas das faculdades do 26 e 27, e a ETE
+-- Achei República — coordenadas das faculdades do 26
 --
--- Rode DEPOIS do 27-faculdades-das-cidades-que-faltavam.sql.
+-- Rode DEPOIS do 26-faculdades-do-sul-de-minas.sql. Pode rodar antes ou
+-- depois do 29: o 29 tira Campos Gerais, Guaxupé, Muzambinho e Santa
+-- Rita do Sapucaí, e este script não toca em nenhuma delas.
+--
+-- (Em 10/12 este script também incluía a ETE de Santa Rita e a
+-- coordenada do IFSULDEMINAS Muzambinho. Saíram em 11/12, antes de o
+-- script ser rodado, porque o site ficou só com as 10 cidades da lista
+-- enviada em 10/12 e Belo Horizonte.)
 --
 -- ---------------------------------------------------------------------
--- 1. A ETE ENTRA
---
--- A Escola Técnica de Eletrônica Francisco Moreira da Costa é ensino
--- médio técnico, e não faculdade. Entra mesmo assim: muita gente de
--- fora muda para Santa Rita do Sapucaí para estudar lá, e mora em
--- república. Sem coordenada por enquanto (ver o item 3).
---
--- ---------------------------------------------------------------------
--- 2. COORDENADAS: SÓ O QUE VEIO DO PRÓPRIO PRÉDIO
+-- 1. COORDENADAS: SÓ O QUE VEIO DO PRÓPRIO PRÉDIO
 --
 -- Levantadas em 10/12/2026 no OpenStreetMap. Cada linha abaixo casou o
 -- PRÉDIO pelo nome (amenity=university/college), e não a rua nem o
@@ -33,7 +32,7 @@
 --                  é lá que fica o resto dos cursos.
 --
 -- ---------------------------------------------------------------------
--- 3. O QUE FICOU SEM COORDENADA, DE PROPÓSITO
+-- 2. O QUE FICOU SEM COORDENADA, DE PROPÓSITO
 --
 -- Os serviços públicos de mapa (Overpass, Nominatim, Photon) estavam
 -- sobrecarregados na noite do levantamento. Melhor nulo que chutado:
@@ -42,35 +41,21 @@
 --
 --   Pouso Alegre ......... INAPÓS, Zarns
 --   São S. do Paraíso .... Calafiori
---   Campos Gerais ........ FACICA (só a rua foi encontrada, não o prédio)
---   Santa Rita ........... Inatel, FAI, ETE
---   Guaxupé .............. UNIFEG
 --   Poços de Caldas ...... todas as 4
 --   Lavras ............... todas as 4
 --   Itajubá .............. todas as 6
 --   Passos ............... todas as 4
 --   Três Corações ........ as 2
 --
--- Idempotente: rodar de novo não duplica a ETE nem muda nada.
+-- Idempotente: rodar de novo não muda nada.
 -- =====================================================================
 
 
--- 1. A ETE ------------------------------------------------------------
-insert into faculdades (cidade_id, nome, sigla)
-select c.id, 'Escola Técnica de Eletrônica Francisco Moreira da Costa', 'ETE'
-  from cidades c
- where c.slug = 'santa-rita-do-sapucai'
-   and not exists (
-       select 1 from faculdades x where x.cidade_id = c.id and x.sigla = 'ETE'
-   );
-
-
--- 2. As coordenadas ---------------------------------------------------
+-- As coordenadas -----------------------------------------------------
 update faculdades f
    set lat = n.lat, lng = n.lng
   from (values
     ('machado',                  'IFSULDEMINAS', -21.700430, -45.887968),
-    ('muzambinho',               'IFSULDEMINAS', -21.350926, -46.527416),
 
     ('varginha',                 'UNIFAL',       -21.575950, -45.412975),
     ('varginha',                 'UNIS-MG',      -21.574238, -45.478431),
@@ -101,6 +86,5 @@ update faculdades f
 --    where c.slug not in ('alfenas', 'belo-horizonte')
 --    order by c.nome, f.sigla;
 --
--- Esperado: 14 linhas com lat preenchido, e a ETE em Santa Rita do
--- Sapucaí (sem lat).
+-- Esperado: 13 linhas com lat preenchido.
 -- =====================================================================

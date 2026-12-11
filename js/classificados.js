@@ -66,16 +66,12 @@ if (menuBotao && menu) {
    --------------------------------------------------------------------- */
 const CIDADES = {
     'alfenas': 'Alfenas',
-    'campos-gerais': 'Campos Gerais',
-    'guaxupe': 'Guaxupé',
     'itajuba': 'Itajubá',
     'lavras': 'Lavras',
     'machado': 'Machado',
-    'muzambinho': 'Muzambinho',
     'passos': 'Passos',
     'pocos-de-caldas': 'Poços de Caldas',
     'pouso-alegre': 'Pouso Alegre',
-    'santa-rita-do-sapucai': 'Santa Rita do Sapucaí',
     'sao-sebastiao-do-paraiso': 'São Sebastião do Paraíso',
     'tres-coracoes': 'Três Corações',
     'varginha': 'Varginha'
