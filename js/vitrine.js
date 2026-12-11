@@ -123,6 +123,8 @@ async function buscarRepublicas() {
 
     if (!data || !data.length) return;
 
+    marcarCidadesNoAr(data);
+
     const vitrineEl = document.getElementById('vitrine');
     // Os cartões novos entram ANTES dos exemplos: assim, na cidade que
     // tem casa de verdade, o exemplo nem chega a ser considerado pelo
@@ -409,6 +411,8 @@ async function buscarFaculdades() {
             { lat: f.lat, lng: f.lng };
     });
 
+    contarFaculdadesNosCards();
+
     /* Refaz a tela agora que se sabe as faculdades.
 
        Sem isto haveria uma janela de alguns décimos de segundo em que a
@@ -416,6 +420,42 @@ async function buscarFaculdades() {
        cartões de exemplo ficariam vestindo a faculdade errada até ela
        mexer em outra coisa. Curta, mas é a primeira tela que ela vê. */
     if (typeof window.reconstruirVitrine === 'function') window.reconstruirVitrine();
+}
+
+
+/* ---------------------------------------------------------------------
+   Os cards da seção "Cidades"
+
+   Eram texto fixo no HTML, e envelheciam: Poços de Caldas recebeu o
+   primeiro anúncio e o card continuou dizendo "Em breve". Agora o banco
+   decide. O HTML guarda só o ponto de partida (Alfenas no ar), que é o
+   que aparece se o banco não responder.
+   --------------------------------------------------------------------- */
+function marcarCidadesNoAr(vagas) {
+    const comAnuncio = new Set(vagas.map(v => (v.cidades || {}).slug).filter(Boolean));
+    document.querySelectorAll('.cidade[data-cidade]').forEach(card => {
+        const viva = comAnuncio.has(card.dataset.cidade);
+        card.classList.toggle('viva', viva);
+        const etiqueta = card.querySelector('.estado');
+        if (etiqueta) etiqueta.textContent = viva ? 'No ar' : 'Em breve';
+    });
+
+    /* Cidade no ar vem primeiro: é para lá que o visitante pode ir
+       hoje. Entre as do mesmo grupo fica a ordem alfabética do HTML. */
+    const grade = document.querySelector('.cidades');
+    if (!grade) return;
+    [...grade.querySelectorAll('.cidade[data-cidade]')]
+        .filter(card => card.classList.contains('viva'))
+        .reverse()
+        .forEach(card => grade.prepend(card));
+}
+
+function contarFaculdadesNosCards() {
+    document.querySelectorAll('.cidade[data-cidade]').forEach(card => {
+        const n = (window.FACULDADES_POR_CIDADE[card.dataset.cidade] || []).length;
+        const linha = card.querySelector('.cidade-faculdades');
+        if (linha) linha.textContent = n ? n + (n === 1 ? ' faculdade' : ' faculdades') : '';
+    });
 }
 
 
