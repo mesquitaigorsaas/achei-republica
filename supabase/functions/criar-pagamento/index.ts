@@ -203,14 +203,28 @@ Deno.serve(async (req) => {
         }, 409, origem);
     }
 
-    const { data: jaTem } = await comoServidor
+    /* Trava de visibilidade (16/12/2026): base e destaque coexistem.
+       - Pedido do base com anuncio ja pago (qualquer plano): recusa,
+         para nao cobrar R$ 4,99 duas vezes.
+       - Pedido de destaque: so barra se ja houver DESTAQUE ativo;
+         o base ativo nao impede o upsell. */
+    const { data: promosAtivas } = await comoServidor
         .from('promocoes')
-        .select('id, plano, termina_em')
+        .select('id, plano, termina_em, preco_centavos')
         .eq('republica_id', republicaId)
-        .eq('status', 'ativa')
-        .maybeSingle();
+        .in('status', ['ativa', 'expirada'])
+        .gt('preco_centavos', 0);
 
-    if (jaTem) {
+    const jaPagouAnuncio = (promosAtivas || []).length > 0;
+    if (plano === 'gratuito' && jaPagouAnuncio) {
+        return responder({
+            erro: 'Esta vaga já está paga até preencher. Não precisa pagar de novo.',
+        }, 409, origem);
+    }
+
+    const jaTem = (promosAtivas || []).find(
+        p => p.plano !== 'gratuito' && new Date(p.termina_em) > new Date());
+    if (plano !== 'gratuito' && jaTem) {
         return responder({
             erro: 'Esta vaga já está destacada até ' +
                   new Date(jaTem.termina_em).toLocaleDateString('pt-BR') +

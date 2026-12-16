@@ -49,7 +49,7 @@ const bancoDono = (cfg.url && !cfg.url.startsWith('COLE_AQUI') && window.supabas
 const ENTREGA = {
     gratuito: {
         objetivo: 'Sua vaga no ar',
-        periodo: 'sempre grátis',
+        periodo: 'pagamento único · até preencher',
         itens: [
             'Aparece nas buscas e em todos os filtros',
             'Contato direto no seu WhatsApp',
@@ -59,7 +59,7 @@ const ENTREGA = {
     destaque: {
         objetivo: 'Mais visibilidade',
         itens: [
-            'Tudo do plano Grátis',
+            'Tudo do anúncio de R$ 4,99',
             'Selo 🥈 e moldura prateada no anúncio',
             'Passa à frente de anúncios equivalentes',
         ],
@@ -111,7 +111,7 @@ function falhar() {
     const cadastrar = document.createElement('a');
     cadastrar.className = 'btn btn-branco';
     cadastrar.href = 'cadastrar-vaga.html';
-    cadastrar.textContent = 'Cadastrar minha vaga de graça';
+    cadastrar.textContent = 'Cadastrar minha vaga';
 
     painel.replaceChildren(aviso, cadastrar);
     painel.classList.add('dono-planos-falhou');
@@ -151,8 +151,8 @@ function cartao(plano) {
 
     const periodo = document.createElement('p');
     periodo.className = 'dplano-periodo';
-    periodo.textContent = gratis
-        ? (entrega.periodo || 'sempre grátis')
+    periodo.textContent = plano.slug === 'gratuito'
+        ? 'pagamento único · até a vaga preencher'
         : 'pagamento único · até ' + plano.dias + ' dias';
 
     const itens = document.createElement('ul');

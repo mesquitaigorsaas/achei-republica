@@ -47,7 +47,7 @@ let planos = [];
 const ENTREGA = {
     gratuito: {
         objetivo: 'Estar na plataforma',
-        periodo: 'Enquanto a vaga estiver disponível',
+        periodo: 'Até a vaga preencher, sem prazo',
         itens: [
             'Sua república e sua vaga cadastradas',
             'Preço, localização, faculdade e regras da casa',
@@ -225,7 +225,7 @@ function desenharPlanos() {
    --------------------------------------------------------------------- */
 function continuarDaHome() {
     const escolhido = new URLSearchParams(location.search).get('plano');
-    if (!escolhido || escolhido === 'gratuito' || !vaga) return;
+    if (!escolhido || !vaga) return;
 
     const plano = planos.find(p => p.slug === escolhido && p.preco_centavos > 0);
     if (!plano) return;
@@ -279,15 +279,13 @@ function cartaoDoPlano(plano) {
 
     const periodo = document.createElement('p');
     periodo.className = 'plano-periodo';
-    periodo.textContent = gratis
-        ? entrega.periodo
+    periodo.textContent = plano.slug === 'gratuito'
+        ? 'Até a vaga preencher, sem prazo'
         : `Destaque por até ${plano.dias} dias`;
 
     const unico = document.createElement('p');
     unico.className = 'plano-unico';
-    unico.textContent = gratis
-        ? 'R$ 4,99 até preencher'
-        : 'Pagamento único · não renova';
+    unico.textContent = 'Pagamento único · não renova';
 
     const itens = document.createElement('ul');
     itens.className = 'plano-itens';
@@ -348,12 +346,12 @@ function confirmar(plano, botao) {
     janela.innerHTML = `
         <div class="planos-confirmar-caixa" role="dialog" aria-modal="true"
              aria-labelledby="tituloConfirmar">
-          <h2 id="tituloConfirmar">Confirmar o destaque</h2>
+          <h2 id="tituloConfirmar">${plano.slug === 'gratuito' ? 'Confirmar o anúncio' : 'Confirmar o destaque'}</h2>
 
           <dl class="planos-resumo">
             <div><dt>Vaga</dt><dd>${vaga.nome}</dd></div>
             <div><dt>Plano</dt><dd>${plano.selo || ''} ${plano.nome}</dd></div>
-            <div><dt>Período</dt><dd>Até ${plano.dias} dias</dd></div>
+            <div><dt>Período</dt><dd>${plano.slug === 'gratuito' ? 'Até a vaga preencher' : 'Até ' + plano.dias + ' dias'}</dd></div>
             <div class="planos-total">
               <dt>Total</dt><dd>${emReais(plano.preco_centavos)}</dd>
             </div>

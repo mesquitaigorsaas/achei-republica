@@ -1722,6 +1722,8 @@ a.contato:hover { border-color: var(--azul-linha); transform: translateY(-3px); 
 
 /* O selo de compatibilidade vira o aviso de que aquilo é maquete.
    Cinza e não azul: o azul é a cor do que é real no site. */
+.anuncio-exemplo { cursor: default; }
+.anuncio-exemplo:hover { transform: none; }
 .selo-exemplo {
     background: rgba(12, 22, 36, .62) !important;
     font-family: inherit !important;
