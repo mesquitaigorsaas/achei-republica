@@ -286,7 +286,7 @@ function cartaoDoPlano(plano) {
     const unico = document.createElement('p');
     unico.className = 'plano-unico';
     unico.textContent = gratis
-        ? 'Sempre gratuito'
+        ? 'R$ 4,99 até preencher'
         : 'Pagamento único · não renova';
 
     const itens = document.createElement('ul');
@@ -340,7 +340,7 @@ function confirmar(plano, botao) {
 
     if (!vaga) {
         return recado('Você ainda não tem uma vaga no ar para destacar. '
-            + 'Cadastre a vaga primeiro — é gratuito.');
+            + 'Cadastre a vaga primeiro — R$ 4,99 até preencher.');
     }
 
     const janela = document.createElement('div');
@@ -364,7 +364,7 @@ function confirmar(plano, botao) {
             <li>Encontrou um morador antes dos 30 dias? Basta marcar a vaga
                 como preenchida — o destaque para junto.</li>
             <li>Este destaque vale só para esta vaga. Uma vaga futura
-                começa gratuita.</li>
+                paga os R$ 4,99 do anúncio, como qualquer outra.</li>
           </ul>
 
           <div class="planos-confirmar-acoes">
@@ -491,7 +491,7 @@ async function pagar(plano, botao, fechar, janela) {
     if (!chave) {
         fechar();
         return recado('O pagamento do destaque ainda não está disponível. '
-            + 'Sua vaga continua no ar gratuitamente — e assim que ligarmos, '
+            + 'Sua vaga continua no ar — e assim que ligarmos, '
             + 'o destaque aparece no seu painel.');
     }
 

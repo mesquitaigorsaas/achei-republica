@@ -154,9 +154,9 @@ Deno.serve(async (req) => {
     /* O grátis não passa por aqui. Ele não é uma compra de R$ 0 — é a
        ausência de compra. Deixar entrar criaria promoção e cobrança de
        zero real, lixo que depois apareceria no seu painel como venda. */
-    if (plano === 'gratuito') {
-        return responder({ erro: 'O plano grátis não precisa de pagamento.' }, 400, origem);
-    }
+    /* O plano base (slug 'gratuito', nome histórico) agora custa
+       R$ 4,99 até a vaga preencher e passa por aqui como os demais;
+       o preço continua vindo da tabela planos, nunca do navegador. */
 
     const comoServidor = createClient(
         Deno.env.get('SUPABASE_URL')!,
