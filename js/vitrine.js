@@ -39,6 +39,13 @@ document.querySelectorAll('.anuncio[data-exemplo]').forEach(cartao => {
     const denunciar = cartao.querySelector('.denunciar');
     if (denunciar) denunciar.remove();
 
+    // Decisao do Igor (16/12/2026): os exemplos FICAM, um de cada tipo,
+    // so o card para mostrar como o anuncio aparece -- sem abrir.
+    cartao.classList.add('anuncio-exemplo');
+    cartao.setAttribute('aria-disabled', 'true');
+    cartao.querySelectorAll('a, button').forEach(el => el.remove());
+    cartao.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
+
     const selo = cartao.querySelector('.selo-match');
     if (selo) {
         selo.classList.add('selo-exemplo');
@@ -97,20 +104,28 @@ const CAMPOS_COM_DESTAQUE = CAMPOS_BASE.replace(
 async function buscarRepublicas() {
     if (!bancoVitrine) return;
 
-    const consultar = campos => bancoVitrine
-        .from('republicas')
-        .select(campos)
-        .eq('ativa', true)
-        .eq('status', 'publicada')
-        .order('criada_em', { ascending: false });
+    // Trava de visibilidade (16/12/2026): vaga real so aparece na busca
+    // apos o pagamento confirmado. A RLS ja garante; o filtro aqui e
+    // defesa em profundidade. Se o SQL 32 ainda nao rodou, a coluna nao
+    // existe e a consulta cai para o caminho sem a trava (a RLS antiga
+    // continua valendo ate a migracao).
+    const consultar = (campos, comTrava = true) => {
+        let q = bancoVitrine
+            .from('republicas')
+            .select(campos)
+            .eq('ativa', true)
+            .eq('status', 'publicada');
+        if (comTrava) q = q.eq('anuncio_pago', true);
+        return q.order('criada_em', { ascending: false });
+    };
 
     let { data, error } = await consultar(CAMPOS_COM_DESTAQUE);
 
     // 42703 é "coluna não existe" no Postgres. Qualquer outro erro é
     // erro de verdade e segue o caminho de sempre.
-    if (error && (error.code === '42703' || /destaque/.test(error.message || ''))) {
-        console.warn('Banco ainda sem as colunas de destaque; seguindo sem elas.');
-        ({ data, error } = await consultar(CAMPOS_BASE));
+    if (error && (error.code === '42703' || /destaque|anuncio_pago/.test(error.message || ''))) {
+        console.warn('Banco ainda sem destaque/trava; seguindo sem elas.');
+        ({ data, error } = await consultar(CAMPOS_BASE, false));
     }
 
     if (error) {

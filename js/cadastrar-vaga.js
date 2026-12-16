@@ -715,7 +715,8 @@ form.addEventListener('submit', async evento => {
     } else if (editandoId) {
         recado = 'Alterações salvas. Quem abrir a vaga já vê o novo.';
     } else {
-        recado = 'Vaga no ar. Quem procurar república nessa cidade já vai ver a sua.';
+        recado = 'Vaga cadastrada. Falta o pagamento de R$ 4,99 para ela '
+               + 'aparecer na busca — vale até preencher, sem prazo.';
     }
 
     if (falhas.length) recado += ' Só não consegui gravar ' + falhas.join(' e ') + '.';
@@ -759,20 +760,24 @@ form.addEventListener('submit', async evento => {
    Devolve true quando assumiu a navegação, para quem chamou parar.
    --------------------------------------------------------------------- */
 function seguirParaODestaque(vaga) {
-    if (!planoEscolhido || planoEscolhido === 'gratuito') return false;
+    // Trava de visibilidade: sem pagamento a vaga nao aparece na busca.
+    // Quem nao escolheu plano na home paga o anuncio base (R$ 4,99);
+    // quem escolheu destaque/premium paga esse plano, que ja inclui a
+    // visibilidade (nao deve os R$ 4,99 por cima).
+    const plano = planoEscolhido || 'gratuito';
 
     if (vaga.status !== 'publicada') {
-        aviso('Salvo, e em revisão. O destaque ' + planoEscolhido + ' fica guardado para '
-            + 'quando o anúncio for liberado — a gente não cobra por um anúncio '
-            + 'que ainda não está aparecendo.', 'certo');
+        aviso('Salvo, e em revisão. O pagamento fica para quando o anúncio '
+            + 'for liberado — a gente não cobra por um anúncio que ainda '
+            + 'não está aparecendo.', 'certo');
         return false;
     }
 
-    aviso('Vaga no ar. Levando você para o pagamento do destaque...', 'certo');
+    aviso('Vaga cadastrada. Levando você para o pagamento...', 'certo');
 
     setTimeout(() => {
         location.href = 'planos.html?vaga=' + encodeURIComponent(vaga.id)
-                      + '&plano=' + encodeURIComponent(planoEscolhido);
+                      + '&plano=' + encodeURIComponent(plano);
     }, 1200);
 
     return true;
@@ -1069,9 +1074,9 @@ async function carregarMinhas() {
 
     const base = 'id, nome, bairro, preco, vagas, ativa, status, cidade_id';
 
-    let { data, error } = await buscar(base + ', destaque, destaque_ate');
+    let { data, error } = await buscar(base + ', destaque, destaque_ate, anuncio_pago');
 
-    if (error && (error.code === '42703' || /destaque/.test(error.message || ''))) {
+    if (error && (error.code === '42703' || /destaque|anuncio_pago/.test(error.message || ''))) {
         console.warn('Banco ainda sem as colunas de destaque; seguindo sem elas.');
         ({ data, error } = await buscar(base));
     }
@@ -1172,6 +1177,14 @@ async function carregarMinhas() {
            oferece, mesmo quando oferecer daria dinheiro.
 
            E não aparece quando já há destaque valendo: um por vez. */
+        if (vaga.anuncio_pago === false && vaga.ativa && vaga.status === 'publicada') {
+            const pagar = document.createElement('a');
+            pagar.className = 'btn btn-linha btn-destacar';
+            pagar.href = `planos.html?vaga=${vaga.id}&plano=gratuito`;
+            pagar.textContent = 'Pagar R$ 4,99 e entrar no ar';
+            acoes.appendChild(pagar);
+        }
+
         const jaDestacada = destaqueValendo(vaga);
         if (vaga.ativa && vaga.status === 'publicada' && !jaDestacada) {
             const promo = promocaoDaVaga[vaga.id];
@@ -1213,6 +1226,15 @@ function faixaDoDestaque(vaga) {
     const promo = promocaoDaVaga[vaga.id];
     const plano = destaqueValendo(vaga);
 
+    // Trava: publicada e nao paga = aguardando pagamento, fora da busca.
+    // anuncio_pago undefined = SQL 32 ainda nao rodou; nao afirmar nada.
+    if (vaga.anuncio_pago === false && vaga.status === 'publicada') {
+        faixa.classList.add('plano-aguardando');
+        faixa.textContent = 'Aguardando pagamento — ainda não aparece na busca. '
+            + 'Pague R$ 4,99 uma vez só e ela entra no ar até preencher.';
+        return faixa;
+    }
+
     if (plano) {
         faixa.classList.add('plano-' + plano);
         faixa.textContent =
@@ -1245,7 +1267,7 @@ function faixaDoDestaque(vaga) {
 
     if (promo && promo.status === 'expirada') {
         faixa.classList.add('plano-terminado');
-        faixa.textContent = 'Seu destaque terminou. Sua vaga continua ativa gratuitamente.';
+        faixa.textContent = 'Seu destaque terminou. Sua vaga continua no ar até preencher.';
         return faixa;
     }
 
@@ -1255,7 +1277,7 @@ function faixaDoDestaque(vaga) {
         return faixa;
     }
 
-    faixa.textContent = 'Vaga gratuita · aparece nas buscas e nos filtros';
+    faixa.textContent = vaga.anuncio_pago ? 'Anúncio pago · aparece nas buscas e nos filtros' : 'Anúncio · aparece nas buscas e nos filtros';
     return faixa;
 }
 
@@ -1519,7 +1541,7 @@ function conferirVoltaDoPagamento() {
 
     if (situacao === 'falhou') {
         return aviso('O pagamento não foi concluído, e nada foi cobrado. '
-            + 'Sua vaga continua no ar gratuitamente.');
+            + 'Sua vaga continua cadastrada.');
     }
 
     if (situacao === 'pendente') {
