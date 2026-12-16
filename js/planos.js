@@ -38,7 +38,7 @@ const SELO_DO_PLANO = {
 };
 
 const NOME_DO_PLANO = {
-    gratuito: 'Grátis',
+    gratuito: 'Anúncio',
     destaque: 'Destaque',
     premium: 'Premium',
     pro: 'Pro',
