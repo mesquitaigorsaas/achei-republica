@@ -1736,6 +1736,10 @@ a.contato:hover { border-color: var(--azul-linha); transform: translateY(-3px); 
    Premium ouro, com foto e ícones — o anunciante vê como cada plano
    aparece. O selo EXEMPLO fica no canto da foto, bem visível, para
    ninguém confundir com casa de verdade. */
+/* A mesma foto ilustrativa nos dois exemplos, espelhada no Destaque
+   para não parecer a mesma casa repetida lado a lado. */
+.foto-exemplo-espelhada { transform: scaleX(-1); }
+
 .selo-exemplo-cartao {
     position: absolute; top: 12px; right: 12px;
     font-size: .72rem; font-weight: 800;
