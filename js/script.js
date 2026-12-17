@@ -55,7 +55,7 @@ const selFaculdade = document.getElementById('selFaculdade');
    data-uni="PUC Coração Eucarístico,CEFET Nova Suíça" e data-min="12,25".
    A faculdade da posição 2 tem o tempo da posição 2. É o mesmo formato
    de data-cursos e data-perfil, que já eram listas — e uma casa com uma
-   faculdade só é uma lista de um item, então os seis cartões de exemplo
+   faculdade só é uma lista de um item, então os dois cartões de exemplo
    escritos à mão no index.html continuam valendo sem mudar nada.
 
    Estas duas funções são o único lugar que sabe desse formato. Quem
@@ -179,7 +179,7 @@ let ordemOriginal = [];
 
 /* Quais cartões valem para uma cidade.
 
-   As casas de verdade; e os seis exemplos só quando não há nenhuma.
+   As casas de verdade; e os dois exemplos só quando não há nenhuma.
 
    Isto é uma função, e não três filtros espalhados, porque quando só
    o trocarCidade sabia da regra, clicar em "Aceita pet" trazia os
@@ -391,7 +391,7 @@ function aplicarFicha() {
     if (fichaAtiva === 'faculdade') {
         const alvo = selFaculdade.value;
 
-        /* Numa cidade sem casa nenhuma, os cartões visíveis são os seis
+        /* Numa cidade sem casa nenhuma, os cartões visíveis são os dois
            exemplos — e eles trazem as faculdades de Alfenas escritas no
            HTML. Filtrar por "UFMG Pampulha" varreria a tela e deixaria a
            pessoa achando que a busca não funciona, quando o que não há é
@@ -506,7 +506,7 @@ function guardarGratisParaOFiltro(lista) {
 
     const pagos = lista.filter(c => Number(c.dataset.peso || 0) > 0);
 
-    // Cidade sem nenhum pago mostra tudo. Também é por aqui que os seis
+    // Cidade sem nenhum pago mostra tudo. Também é por aqui que os dois
     // cartões de exemplo continuam aparecendo: eles não têm peso, e onde
     // eles estão não há pago nenhum.
     if (!pagos.length) return { lista, guardadas: 0 };
@@ -594,7 +594,7 @@ function trocarCidade() {
 
     /* República de verdade na frente do exemplo.
 
-       Os seis cartões escritos à mão no HTML continuam existindo, mas
+       Os dois cartões escritos à mão no HTML continuam existindo, mas
        só aparecem em cidade que ainda não tem nenhuma casa cadastrada.
        A cidade que tem mostra as de verdade, e os exemplos somem —
        anúncio que não dá para clicar no meio de anúncio que dá é o
@@ -777,7 +777,7 @@ ordemOriginal = [...document.querySelectorAll('.anuncio')];
 
 /* O js/vitrine.js busca as repúblicas no banco e chama isto quando elas
    chegam. Precisa existir porque a busca é assíncrona: quando este
-   arquivo roda, os únicos cartões na página são os seis de exemplo, e
+   arquivo roda, os únicos cartões na página são os dois de exemplo, e
    ordemOriginal nasceria sem nenhuma casa de verdade dentro. */
 window.reconstruirVitrine = function () {
     ordemOriginal = [...document.querySelectorAll('.anuncio')];
@@ -1143,7 +1143,10 @@ function aplicarResultado() {
     pontuados.sort((a, b) => b.pontos - a.pontos);
 
     pontuados.forEach(({ cartao, pontos }) => {
-        cartao.querySelector('.selo-match').textContent = pontos + '%';
+        // O exemplo não tem .selo-match: o "96% combina" dele é
+        // ilustrativo e mora no pé do card, fora desta conta.
+        const selo = cartao.querySelector('.selo-match');
+        if (selo) selo.textContent = pontos + '%';
         // A nota fica gravada no cartão porque a ordenação com destaque
         // precisa dela depois, em cada clique de ficha, sem refazer a
         // conta inteira.

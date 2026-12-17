@@ -152,6 +152,36 @@ COMPOSICOES.forEach(([apelido, nome]) => { NOME_DA_MARCA[apelido] = nome; });
 
 const NOME_DO_MODO = Object.fromEntries(MODOS);
 
+/* Apelido -> ícone, para as etiquetas dos cartões (vitrine e exemplos).
+   Padronizado a pedido do Igor (16/12/2026): o mesmo ícone no card de
+   exemplo e no anúncio real, para o anunciante ver exatamente como a
+   vaga dele vai aparecer. Marca sem ícone aqui simplesmente não ganha
+   desenho — a etiqueta continua com o nome. */
+const ICONE_DA_MARCA = {
+    'agua': '💧', 'energia': '⚡', 'internet': '📶', 'gas': '🔥',
+    'iptu': '🧾', 'condominio': '🏢',
+    'mobiliado': '🛋️', 'cozinha-equipada': '🍳', 'maquina-de-lavar': '🧺',
+    'escrivaninha': '🖥️', 'guarda-roupa': '🚪', 'ar-condicionado': '❄️',
+    'garagem': '🚗', 'area-de-lazer': '🌳', 'churrasqueira': '🍖',
+    'piscina': '🏊', 'academia': '🏋️', 'lavanderia': '🧺',
+    'sacada': '🌇', 'elevador': '🛗', 'portaria-24h': '🛡️',
+    'cameras': '📹', 'portao-eletronico': '🔐', 'acessivel': '♿',
+    'silencioso': '🤫', 'familiar': '🏠', 'calouros': '🎓',
+    'intercambistas': '🌎',
+    'pet': '🐾', 'visitas': '👋', 'pernoite': '🌙',
+    'horario-de-silencio': '🔕', 'sem-festas': '🚫', 'festas': '🎉',
+    'fumantes': '🚬',
+    'sem-condominio': '💸', 'sem-limpeza': '✨',
+};
+
+/* Etiqueta pronta: "❄️ Ar-condicionado". Um lugar só, para o exemplo
+   escrito à mão e o anúncio vindo do banco falarem a mesma língua. */
+function etiquetaDaMarca(apelido) {
+    const icone = ICONE_DA_MARCA[apelido];
+    const nome = NOME_DA_MARCA[apelido] || apelido;
+    return icone ? `${icone} ${nome}` : nome;
+}
+
 /* Todas as marcas numa lista só, para conferir se um apelido vindo do
    banco ainda existe neste arquivo. Marca antiga, de quando o nome era
    outro, é ignorada em vez de virar etiqueta em branco no cartão. */
