@@ -26,7 +26,7 @@ const bancoVitrine = (cfgVitrine.url && !cfgVitrine.url.startsWith('COLE_AQUI') 
 
    Roda já, sem esperar o banco: se a consulta falhar, os exemplos ainda
    assim estarão marcados. O pior desfecho seria a rede cair e a página
-   ficar mostrando seis casas inventadas sem nenhum aviso.
+   ficar mostrando duas casas inventadas sem nenhum aviso.
    --------------------------------------------------------------------- */
 document.querySelectorAll('.anuncio[data-exemplo]').forEach(cartao => {
     // O "Ver vaga" do exemplo não leva a lugar nenhum, e link que não
@@ -39,18 +39,15 @@ document.querySelectorAll('.anuncio[data-exemplo]').forEach(cartao => {
     const denunciar = cartao.querySelector('.denunciar');
     if (denunciar) denunciar.remove();
 
-    // Decisao do Igor (16/12/2026): os exemplos FICAM, um de cada tipo,
-    // so o card para mostrar como o anuncio aparece -- sem abrir.
+    // Decisao do Igor (16/12/2026): dois exemplos completos, um Destaque
+    // (prata) e um Premium (ouro), so o card para mostrar como cada
+    // plano aparece -- sem abrir. O selo EXEMPLO ja vem escrito no HTML,
+    // no canto da foto; o "96% combina" do pe e ilustrativo e fica fora
+    // do .selo-match para o questionario nao sobrescrever.
     cartao.classList.add('anuncio-exemplo');
     cartao.setAttribute('aria-disabled', 'true');
     cartao.querySelectorAll('a, button').forEach(el => el.remove());
     cartao.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
-
-    const selo = cartao.querySelector('.selo-match');
-    if (selo) {
-        selo.classList.add('selo-exemplo');
-        selo.textContent = 'Exemplo';
-    }
 });
 
 
@@ -71,7 +68,7 @@ document.querySelectorAll('.anuncio[data-exemplo]').forEach(cartao => {
 
    E o PostgREST não devolve o que dá: pedir uma coluna inexistente
    derruba a consulta INTEIRA. Sem esta rede, publicar antes de rodar o
-   SQL apagaria as repúblicas de verdade da home e deixaria só os seis
+   SQL apagaria as repúblicas de verdade da home e deixaria só os dois
    exemplos, sem erro visível para quem estivesse olhando.
 
    Então: tenta com as colunas do destaque; se o banco disser que não as
@@ -325,14 +322,15 @@ function corpo(vaga, marcas) {
         : '';
     onde.textContent = [vaga.bairro, trajeto].filter(Boolean).join(' · ');
 
-    // Três etiquetas e não as trinta: o cartão é a chamada, a página da
-    // vaga é onde cabe a lista inteira.
+    // Até seis etiquetas com ícone, igual aos cards de exemplo
+    // (padronizado a pedido do Igor, 16/12/2026): o cartão é a chamada,
+    // a página da vaga é onde cabe a lista inteira.
     const mimos = document.createElement('div');
     mimos.className = 'mimos';
-    marcas.filter(m => MARCAS_CONHECIDAS.has(m)).slice(0, 3).forEach(m => {
+    marcas.filter(m => MARCAS_CONHECIDAS.has(m)).slice(0, 6).forEach(m => {
         const s = document.createElement('span');
-        s.className = 'mimo';
-        s.textContent = NOME_DA_MARCA[m];
+        s.className = 'mimo mimo-icone';
+        s.textContent = etiquetaDaMarca(m);
         mimos.appendChild(s);
     });
 

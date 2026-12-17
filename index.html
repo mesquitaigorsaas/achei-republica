@@ -368,7 +368,7 @@
          cima reordenando e recalculando as notas. -->
     <!-- A faixa do exemplo.
 
-         Cidade sem nenhuma casa cadastrada mostra os seis cartões de
+         Cidade sem nenhuma casa cadastrada mostra os dois cartões de
          exemplo em vez de uma caixa vazia — o site não fica com cara
          de abandonado, e quem tem vaga vê exatamente como a dele vai
          aparecer. O que não pode é a pessoa achar que são casas de
@@ -377,163 +377,54 @@
     <div class="aviso-exemplo" id="avisoExemplo" hidden>
       <span>
         <b>Ainda não tem república cadastrada em <span id="nomeCidadeExemplo">Varginha</span>.</b>
-        Os anúncios abaixo são exemplos, para você ver como a sua vaga vai aparecer.
+        Os dois anúncios abaixo são exemplos — um Destaque (prata) e um Premium (ouro) — para você ver como a sua vaga vai aparecer em cada plano.
       </span>
       <a class="btn btn-azul" id="cadastrarPrimeira" href="cadastrar-vaga.html">Cadastrar a primeira</a>
     </div>
 
     <div class="vitrine" id="vitrine">
 
-      <article class="anuncio" data-exemplo="1" data-cidade="alfenas" data-uni="UNIFAL" data-cursos="Medicina,Enfermagem"
-               data-preco="650" data-caucao="0" data-min="8" data-modo="pe" data-perfil="silencioso,pet,mista">
+      <article class="anuncio destacado destacado-premium" data-exemplo="1" data-cidade="alfenas" data-uni="UNIFAL" data-cursos="Enfermagem,Nutrição"
+               data-preco="580" data-caucao="580" data-min="12" data-modo="bike" data-perfil="silencioso,pet,feminina"
+               data-destaque="premium" data-peso="2">
         <div class="anuncio-foto">
-          <small>Foto em breve</small>
+          <img src="img/exemplo-premium.webp" alt="Foto ilustrativa de república (exemplo)" loading="lazy">
+          <span class="selo-tipo">Feminina</span>
+          <span class="selo-destaque selo-premium">🥇 Premium</span>
+          <span class="selo-exemplo-cartao">★ Exemplo</span>
+        </div>
+        <div class="anuncio-corpo">
+          <h3>Casa das Meninas</h3>
+          <p class="anuncio-onde">Jardim das Flores · 12 min de bike da UNIFAL</p>
+          <div class="mimos"><span class="mimo mimo-icone">❄️ Ar-condicionado</span><span class="mimo mimo-icone">🐾 Aceita pet</span><span class="mimo mimo-icone">📶 Internet</span><span class="mimo mimo-icone">🧺 Lavanderia</span><span class="mimo mimo-icone">🛡️ Portaria 24h</span><span class="mimo mimo-icone">🌳 Área de lazer</span></div>
+          <div class="anuncio-pe anuncio-pe-exemplo">
+            <div class="preco">R$ 580<span> /mês · contas inclusas</span></div>
+            <span class="combina-exemplo">96% combina</span>
+          </div>
+          <p class="exemplo-captacao">Assim a sua vaga vai aparecer no plano Premium → <b>Anuncie por R$ 4,99</b></p>
+        </div>
+      </article>
+
+      <article class="anuncio destacado destacado-destaque" data-exemplo="1" data-cidade="alfenas" data-uni="UNIFAL" data-cursos="Medicina,Enfermagem"
+               data-preco="650" data-caucao="0" data-min="8" data-modo="pe" data-perfil="silencioso,pet,mista"
+               data-destaque="destaque" data-peso="1">
+        <div class="anuncio-foto">
+          <img src="img/exemplo-destaque.webp" alt="Foto ilustrativa de república (exemplo)" loading="lazy">
           <span class="selo-tipo">Mista</span>
-          <span class="selo-match">—</span>
-          <button class="denunciar" type="button" title="Denunciar anúncio"
-                  aria-label="Denunciar este anúncio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4.5 21V4" />
-              <path d="M4.5 5.2s1.9-1.4 4.8-1.4 3.9 1.4 6.7 1.4c1.4 0 2.2-.3 2.9-.6v8.7c-.7.3-1.5.6-2.9.6-2.8 0-3.8-1.4-6.7-1.4s-4.8 1.4-4.8 1.4" />
-            </svg>
-          </button>
+          <span class="selo-destaque selo-destaque">🥈 Destaque</span>
+          <span class="selo-exemplo-cartao">★ Exemplo</span>
         </div>
         <div class="anuncio-corpo">
           <h3>República da Serra</h3>
           <p class="anuncio-onde">Centro · 8 min a pé da UNIFAL</p>
-          <div class="mimos"><span class="mimo">Internet inclusa</span><span class="mimo">Aceita pet</span><span class="mimo">Mobiliada</span></div>
-          <div class="anuncio-pe">
-            <div class="preco">R$ 650<span> /mês</span></div>
+          <div class="mimos"><span class="mimo mimo-icone">📶 Internet</span><span class="mimo mimo-icone">🐾 Aceita pet</span><span class="mimo mimo-icone">🛋️ Mobiliado</span><span class="mimo mimo-icone">🍳 Cozinha equipada</span><span class="mimo mimo-icone">🚗 Garagem</span><span class="mimo mimo-icone">🍖 Churrasqueira</span></div>
+          <div class="anuncio-pe anuncio-pe-exemplo">
+            <div class="preco">R$ 650<span> /mês · contas inclusas</span></div>
+            <span class="combina-exemplo">92% combina</span>
           </div>
+          <p class="exemplo-captacao">Assim a sua vaga vai aparecer no plano Destaque → <b>Anuncie por R$ 4,99</b></p>
         </div>
       </article>
-
-      <article class="anuncio" data-exemplo="1" data-cidade="alfenas" data-uni="UNIFAL" data-cursos="Enfermagem,Nutrição"
-               data-preco="580" data-caucao="580" data-min="12" data-modo="bike" data-perfil="silencioso,feminina">
-        <div class="anuncio-foto">
-          <small>Foto em breve</small>
-          <span class="selo-tipo">Feminina</span>
-          <span class="selo-match">—</span>
-          <button class="denunciar" type="button" title="Denunciar anúncio"
-                  aria-label="Denunciar este anúncio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4.5 21V4" />
-              <path d="M4.5 5.2s1.9-1.4 4.8-1.4 3.9 1.4 6.7 1.4c1.4 0 2.2-.3 2.9-.6v8.7c-.7.3-1.5.6-2.9.6-2.8 0-3.8-1.4-6.7-1.4s-4.8 1.4-4.8 1.4" />
-            </svg>
-          </button>
-        </div>
-        <div class="anuncio-corpo">
-          <h3>Casa das Meninas</h3>
-          <p class="anuncio-onde">Jardim das Flores · 12 min de bike</p>
-          <div class="mimos"><span class="mimo">Lavanderia</span><span class="mimo">Área de lazer</span><span class="mimo">Portaria 24h</span></div>
-          <div class="anuncio-pe">
-            <div class="preco">R$ 580<span> /mês</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="anuncio" data-exemplo="1" data-cidade="alfenas" data-uni="UNIFAL" data-cursos="Medicina,Odontologia"
-               data-preco="720" data-caucao="720" data-min="5" data-modo="pe" data-perfil="silencioso,individual">
-        <div class="anuncio-foto">
-          <small>Foto em breve</small>
-          <span class="selo-tipo">Kitnet</span>
-          <span class="selo-match">—</span>
-          <button class="denunciar" type="button" title="Denunciar anúncio"
-                  aria-label="Denunciar este anúncio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4.5 21V4" />
-              <path d="M4.5 5.2s1.9-1.4 4.8-1.4 3.9 1.4 6.7 1.4c1.4 0 2.2-.3 2.9-.6v8.7c-.7.3-1.5.6-2.9.6-2.8 0-3.8-1.4-6.7-1.4s-4.8 1.4-4.8 1.4" />
-            </svg>
-          </button>
-        </div>
-        <div class="anuncio-corpo">
-          <h3>Kitnet Vila Rica</h3>
-          <p class="anuncio-onde">Vila Rica · 5 min a pé da UNIFAL</p>
-          <div class="mimos"><span class="mimo">Cozinha equipada</span><span class="mimo">Ar-condicionado</span><span class="mimo">Silenciosa</span></div>
-          <div class="anuncio-pe">
-            <div class="preco">R$ 720<span> /mês</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="anuncio" data-exemplo="1" data-cidade="alfenas" data-uni="UNIFENAS" data-cursos="Agronomia,Veterinária"
-               data-preco="590" data-caucao="0" data-min="10" data-modo="pe" data-perfil="pet,festas,masculina">
-        <div class="anuncio-foto">
-          <small>Foto em breve</small>
-          <span class="selo-tipo">Masculina</span>
-          <span class="selo-match">—</span>
-          <button class="denunciar" type="button" title="Denunciar anúncio"
-                  aria-label="Denunciar este anúncio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4.5 21V4" />
-              <path d="M4.5 5.2s1.9-1.4 4.8-1.4 3.9 1.4 6.7 1.4c1.4 0 2.2-.3 2.9-.6v8.7c-.7.3-1.5.6-2.9.6-2.8 0-3.8-1.4-6.7-1.4s-4.8 1.4-4.8 1.4" />
-            </svg>
-          </button>
-        </div>
-        <div class="anuncio-corpo">
-          <h3>República União</h3>
-          <p class="anuncio-onde">São Vicente · 10 min a pé</p>
-          <div class="mimos"><span class="mimo">Aceita pet</span><span class="mimo">Garagem</span><span class="mimo">Churrasqueira</span></div>
-          <div class="anuncio-pe">
-            <div class="preco">R$ 590<span> /mês</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="anuncio" data-exemplo="1" data-cidade="alfenas" data-uni="UNIFAL" data-cursos="Direito,Letras"
-               data-preco="610" data-caucao="300" data-min="6" data-modo="pe" data-perfil="silencioso,pet,mista">
-        <div class="anuncio-foto">
-          <small>Foto em breve</small>
-          <span class="selo-tipo">LGBTQIAPN+</span>
-          <span class="selo-match">—</span>
-          <button class="denunciar" type="button" title="Denunciar anúncio"
-                  aria-label="Denunciar este anúncio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4.5 21V4" />
-              <path d="M4.5 5.2s1.9-1.4 4.8-1.4 3.9 1.4 6.7 1.4c1.4 0 2.2-.3 2.9-.6v8.7c-.7.3-1.5.6-2.9.6-2.8 0-3.8-1.4-6.7-1.4s-4.8 1.4-4.8 1.4" />
-            </svg>
-          </button>
-        </div>
-        <div class="anuncio-corpo">
-          <h3>Espaço Girassol</h3>
-          <p class="anuncio-onde">Centro · 6 min a pé</p>
-          <div class="mimos"><span class="mimo">Mobiliada</span><span class="mimo">Internet inclusa</span><span class="mimo">Ambiente familiar</span></div>
-          <div class="anuncio-pe">
-            <div class="preco">R$ 610<span> /mês</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="anuncio" data-exemplo="1" data-cidade="alfenas" data-uni="IFSULDEMINAS" data-cursos="Administração,Informática"
-               data-preco="780" data-caucao="780" data-min="15" data-modo="bike" data-perfil="individual,silencioso">
-        <div class="anuncio-foto">
-          <small>Foto em breve</small>
-          <span class="selo-tipo">Apartamento</span>
-          <span class="selo-match">—</span>
-          <button class="denunciar" type="button" title="Denunciar anúncio"
-                  aria-label="Denunciar este anúncio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4.5 21V4" />
-              <path d="M4.5 5.2s1.9-1.4 4.8-1.4 3.9 1.4 6.7 1.4c1.4 0 2.2-.3 2.9-.6v8.7c-.7.3-1.5.6-2.9.6-2.8 0-3.8-1.4-6.7-1.4s-4.8 1.4-4.8 1.4" />
-            </svg>
-          </button>
-        </div>
-        <div class="anuncio-corpo">
-          <h3>Apê do João</h3>
-          <p class="anuncio-onde">Bela Vista · 15 min de bike</p>
-          <div class="mimos"><span class="mimo">Ar-condicionado</span><span class="mimo">Elevador</span><span class="mimo">Portão eletrônico</span></div>
-          <div class="anuncio-pe">
-            <div class="preco">R$ 780<span> /mês</span></div>
-          </div>
-        </div>
-      </article>
-
     </div>
 
     <!-- Cidade sem república cadastrada. Não é erro: é a hora exata de
