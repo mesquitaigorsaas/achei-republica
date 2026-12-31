@@ -223,7 +223,7 @@ function marcasEscolhidas() {
    do id da cidade, e id é coisa que só o banco sabe.
    --------------------------------------------------------------------- */
 async function carregarCidades() {
-    const { data, error } = await banco
+    let { data, error } = await banco
         .from('cidades')
         // A UF entra para montar a busca de coordenada da casa: "Rua X,
         // Alfenas, MG" acha; "Rua X, Alfenas" acha outra Alfenas.
@@ -234,6 +234,10 @@ async function carregarCidades() {
         aviso('Não consegui carregar a lista de cidades. Recarregue a página.');
         return false;
     }
+
+    // Só Alfenas e Belo Horizonte aparecem no site (decisão do Igor,
+    // 31/12/2026). As outras cidades continuam no banco, escondidas.
+    data = data.filter(c => ['alfenas', 'belo-horizonte'].includes(c.slug));
 
     cidades = data;
     selCidade.replaceChildren(...data.map(c => {

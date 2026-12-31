@@ -676,7 +676,7 @@ function trocarCidade() {
 
     if (!escolheu) {
         barraConta.classList.add('vazia');
-        barraConta.innerHTML = `<span class="bolinha"></span>11 cidades universitárias de Minas Gerais`;
+        barraConta.innerHTML = `<span class="bolinha"></span>Alfenas e Belo Horizonte`;
     } else if (temAnuncio) {
         atualizarContagem(daCidade.length);
 

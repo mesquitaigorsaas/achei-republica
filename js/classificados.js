@@ -66,15 +66,7 @@ if (menuBotao && menu) {
    --------------------------------------------------------------------- */
 const CIDADES = {
     'alfenas': 'Alfenas',
-    'itajuba': 'Itajubá',
-    'lavras': 'Lavras',
-    'machado': 'Machado',
-    'passos': 'Passos',
-    'pocos-de-caldas': 'Poços de Caldas',
-    'pouso-alegre': 'Pouso Alegre',
-    'sao-sebastiao-do-paraiso': 'São Sebastião do Paraíso',
-    'tres-coracoes': 'Três Corações',
-    'varginha': 'Varginha'
+    'belo-horizonte': 'Belo Horizonte'
 };
 
 const COMODOS = {
