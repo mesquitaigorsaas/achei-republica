@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Achei República — a república certa para você, em Alfenas e região</title>
-<meta name="description" content="Responda cinco perguntas e veja quais repúblicas combinam com você: curso, orçamento, distância da faculdade e jeito de morar. Alfenas, Belo Horizonte e mais 13 cidades de Minas Gerais." />
+<title>Achei República — a república certa para você, em Alfenas e Belo Horizonte</title>
+<meta name="description" content="Responda cinco perguntas e veja quais repúblicas combinam com você: curso, orçamento, distância da faculdade e jeito de morar. Em Alfenas e Belo Horizonte." />
 
 <meta property="og:title" content="Achei República — a república certa para você" />
 <meta property="og:description" content="Cinco perguntas e a gente diz quanto cada república combina com você. Sem rolar cem anúncios." />
@@ -75,7 +75,7 @@
 
       <div class="heroi-prova">
         <div><b>30s</b>é o que leva</div>
-        <div><b>11</b>cidades no plano</div>
+        <div><b>2</b>cidades: Alfenas e BH</div>
         <div><b>0</b>taxa para quem procura</div>
       </div>
     </div>
@@ -98,15 +98,6 @@
           <option value="" selected>Escolha sua próxima moradia</option>
           <option value="alfenas">Alfenas</option>
           <option value="belo-horizonte">Belo Horizonte</option>
-          <option value="itajuba">Itajubá</option>
-          <option value="lavras">Lavras</option>
-          <option value="machado">Machado</option>
-          <option value="passos">Passos</option>
-          <option value="pocos-de-caldas">Poços de Caldas</option>
-          <option value="pouso-alegre">Pouso Alegre</option>
-          <option value="sao-sebastiao-do-paraiso">São Sebastião do Paraíso</option>
-          <option value="tres-coracoes">Três Corações</option>
-          <option value="varginha">Varginha</option>
         </select>
       </div>
       <p class="barra-conta" id="barraConta"></p>
@@ -376,7 +367,7 @@
          o que são, e o bot��o convida a ser a primeira da cidade. -->
     <div class="aviso-exemplo" id="avisoExemplo" hidden>
       <span>
-        <b>Ainda não tem república cadastrada em <span id="nomeCidadeExemplo">Varginha</span>.</b>
+        <b>Ainda não tem república cadastrada em <span id="nomeCidadeExemplo">Belo Horizonte</span>.</b>
         Os dois anúncios abaixo são exemplos — um Destaque (prata) e um Premium (ouro) — para você ver como a sua vaga vai aparecer em cada plano.
       </span>
       <a class="btn btn-azul" id="cadastrarPrimeira" href="cadastrar-vaga.html">Cadastrar a primeira</a>
@@ -431,7 +422,7 @@
          pedir o cadastro para quem mora lá. -->
     <div class="vazio" id="vitrineVazia" hidden>
       <div class="vazio-icone" aria-hidden="true">🏠</div>
-      <h3>Ainda não tem república em <span id="nomeCidadeVazia">Lavras</span></h3>
+      <h3>Ainda não tem república em <span id="nomeCidadeVazia">Belo Horizonte</span></h3>
       <p>
         Esta cidade entra no ar assim que receber o primeiro anúncio. Se você
         tem vaga aí, cadastre agora — quem chega primeiro fica no topo quando
@@ -448,10 +439,10 @@
 <section class="secao nevoa" id="cidades">
   <div class="wrap">
     <div class="cabeca">
-      <h2>Alfenas é o começo</h2>
+      <h2>Alfenas e Belo Horizonte</h2>
       <p>
-        Cada cidade entra quando recebe as primeiras repúblicas cadastradas.
-        Enquanto isso ela fica na fila — e quem cadastra primeiro fica no
+        Alfenas já está no ar. Belo Horizonte entra assim que receber as
+        primeiras repúblicas cadastradas — e quem cadastra primeiro fica no
         topo quando a cidade abrir.
       </p>
     </div>
@@ -464,42 +455,6 @@
       <figure class="cidade" data-cidade="belo-horizonte">
         <img src="img/cidade-belo-horizonte.webp" alt="Belo Horizonte, MG" loading="lazy" />
         <figcaption><span class="cidade-nome"><b>Belo Horizonte</b><small class="cidade-faculdades"></small></span><span class="estado">Em breve</span></figcaption>
-      </figure>
-      <figure class="cidade" data-cidade="itajuba">
-        <img src="img/cidade-itajuba.webp" alt="Itajubá, MG" loading="lazy" />
-        <figcaption><span class="cidade-nome"><b>Itajubá</b><small class="cidade-faculdades"></small></span><span class="estado">Em breve</span></figcaption>
-      </figure>
-      <figure class="cidade" data-cidade="lavras">
-        <img src="img/cidade-lavras.webp" alt="Lavras, MG" loading="lazy" />
-        <figcaption><span class="cidade-nome"><b>Lavras</b><small class="cidade-faculdades"></small></span><span class="estado">Em breve</span></figcaption>
-      </figure>
-      <figure class="cidade" data-cidade="machado">
-        <img src="img/cidade-machado.webp" alt="Machado, MG" loading="lazy" />
-        <figcaption><span class="cidade-nome"><b>Machado</b><small class="cidade-faculdades"></small></span><span class="estado">Em breve</span></figcaption>
-      </figure>
-      <figure class="cidade" data-cidade="passos">
-        <img src="img/cidade-passos.webp" alt="Passos, MG" loading="lazy" />
-        <figcaption><span class="cidade-nome"><b>Passos</b><small class="cidade-faculdades"></small></span><span class="estado">Em breve</span></figcaption>
-      </figure>
-      <figure class="cidade" data-cidade="pocos-de-caldas">
-        <img src="img/cidade-pocos-de-caldas.webp" alt="Poços de Caldas, MG" loading="lazy" />
-        <figcaption><span class="cidade-nome"><b>Poços de Caldas</b><small class="cidade-faculdades"></small></span><span class="estado">Em breve</span></figcaption>
-      </figure>
-      <figure class="cidade" data-cidade="pouso-alegre">
-        <img src="img/cidade-pouso-alegre.webp" alt="Pouso Alegre, MG" loading="lazy" />
-        <figcaption><span class="cidade-nome"><b>Pouso Alegre</b><small class="cidade-faculdades"></small></span><span class="estado">Em breve</span></figcaption>
-      </figure>
-      <figure class="cidade" data-cidade="sao-sebastiao-do-paraiso">
-        <img src="img/cidade-sao-sebastiao-do-paraiso.webp" alt="São Sebastião do Paraíso, MG" loading="lazy" />
-        <figcaption><span class="cidade-nome"><b>São Sebastião do Paraíso</b><small class="cidade-faculdades"></small></span><span class="estado">Em breve</span></figcaption>
-      </figure>
-      <figure class="cidade" data-cidade="tres-coracoes">
-        <img src="img/cidade-tres-coracoes.webp" alt="Três Corações, MG" loading="lazy" />
-        <figcaption><span class="cidade-nome"><b>Três Corações</b><small class="cidade-faculdades"></small></span><span class="estado">Em breve</span></figcaption>
-      </figure>
-      <figure class="cidade" data-cidade="varginha">
-        <img src="img/cidade-varginha.webp" alt="Varginha, MG" loading="lazy" />
-        <figcaption><span class="cidade-nome"><b>Varginha</b><small class="cidade-faculdades"></small></span><span class="estado">Em breve</span></figcaption>
       </figure>
     </div>
   </div>
@@ -518,7 +473,7 @@
     <div class="quem">
       <div>
         <div class="cabeca">
-          <h2>Feito em Alfenas, para quem estuda aqui.<br />E crescendo por Minas Gerais.</h2>
+          <h2>Feito em Alfenas, para quem estuda aqui.<br />E chegando a Belo Horizonte.</h2>
           <p>
             O Achei República nasceu de um problema que todo calouro conhece:
             achar onde morar é grupo de WhatsApp, cartaz no mural e indicação
@@ -533,14 +488,14 @@
           começar a procurar.
         </p>
         <p class="quem-texto">
-          Começamos por Alfenas porque é onde a gente está. Cada cidade nova
-          entra quando recebe as primeiras repúblicas cadastradas — e quem
-          cadastra primeiro fica no topo quando ela abrir.
+          Começamos por Alfenas porque é onde a gente está, e Belo Horizonte
+          é a próxima: entra quando receber as primeiras repúblicas
+          cadastradas — e quem cadastra primeiro fica no topo quando ela abrir.
         </p>
       </div>
 
       <ul class="quem-numeros">
-        <li><b>11</b><span>cidades universitárias no plano</span></li>
+        <li><b>2</b><span>cidades: Alfenas e Belo Horizonte</span></li>
         <li><b>0</b><span>de taxa para quem procura</span></li>
         <li><b>100%</b><span>do contato direto com a casa</span></li>
       </ul>
